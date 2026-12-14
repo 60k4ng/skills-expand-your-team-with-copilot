@@ -15,6 +15,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const dayFilters = document.querySelectorAll(".day-filter");
   const timeFilters = document.querySelectorAll(".time-filter");
 
+  const difficultyFilter = document.getElementById("difficulty-filter");
+  const levels = ["Beginner", "Intermediate", "Advanced"];
+  difficultyFilter.addEventListener("change", () => displayFilteredActivities());
+
   // Authentication elements
   const loginButton = document.getElementById("login-button");
   const userInfo = document.getElementById("user-info");
@@ -420,6 +424,10 @@ document.addEventListener("DOMContentLoaded", () => {
     Object.entries(allActivities).forEach(([name, details]) => {
       const activityType = getActivityType(name, details.description);
 
+      const level = levels.includes(details.difficulty) ? details.difficulty : "";
+      const selected = difficultyFilter.value;
+      if (selected && (selected === "all" ? level !== "" : level !== selected)) return;
+
       // Apply category filter
       if (currentFilter !== "all" && activityType !== currentFilter) {
         return;
@@ -523,6 +531,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ${tagHtml}
       <h4>${name}</h4>
       <p>${details.description}</p>
+      ${levels.includes(details.difficulty) ? `<p><strong>Difficulty:</strong> ${details.difficulty}</p>` : ""}
       <p class="tooltip">
         <strong>Schedule:</strong> ${formattedSchedule}
         <span class="tooltip-text">Regular meetings at this time throughout the semester</span>
