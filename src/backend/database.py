@@ -44,6 +44,7 @@ initial_activities = {
         "participants": []
     },
     "Chess Club": {
+        "difficulty": "Beginner",
         "description": "Learn strategies and compete in chess tournaments",
         "schedule": "Mondays and Fridays, 3:15 PM - 4:45 PM",
         "schedule_details": {
@@ -55,6 +56,7 @@ initial_activities = {
         "participants": ["michael@mergington.edu", "daniel@mergington.edu"]
     },
     "Programming Class": {
+        "difficulty": "Intermediate",
         "description": "Learn programming fundamentals and build software projects",
         "schedule": "Tuesdays and Thursdays, 7:00 AM - 8:00 AM",
         "schedule_details": {
@@ -165,6 +167,7 @@ initial_activities = {
         "participants": ["isabella@mergington.edu", "lucas@mergington.edu"]
     },
     "Sunday Chess Tournament": {
+        "difficulty": "Advanced",
         "description": "Weekly tournament for serious chess players with rankings",
         "schedule": "Sundays, 2:00 PM - 5:00 PM",
         "schedule_details": {
