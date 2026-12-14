@@ -37,7 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // State for activities and filters
   let allActivities = {};
   let currentFilter = "all";
-  let searchQuery = "";
+  let searchQuery = new URLSearchParams(location.search).get("activity") || "";
+  searchInput.value = searchQuery;
   let currentDay = "";
   let currentTimeRange = "";
 
@@ -587,6 +588,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    const share = document.createElement("button");
+    share.type = "button";
+    share.textContent = "Share activity";
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set("activity", name);
+    share.addEventListener("click", async () => {
+      try {
+        if (navigator.share) await navigator.share({title: name, text: `Check out ${name}!`, url: url.href});
+        else if (navigator.clipboard) { await navigator.clipboard.writeText(url.href); showMessage("Activity link copied.", "success"); }
+        else window.prompt("Copy activity link:", url.href);
+      } catch (error) { if (error.name !== "AbortError") window.prompt("Copy activity link:", url.href); }
+    });
+    const email = document.createElement("a");
+    email.textContent = "Share by email";
+    email.href = `mailto:?subject=${encodeURIComponent(name)}&body=${encodeURIComponent(url.href)}`;
+    activityCard.append(share, email);
     activitiesList.appendChild(activityCard);
   }
 
